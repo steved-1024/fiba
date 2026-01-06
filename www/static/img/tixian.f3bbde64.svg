@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104">
+    <defs>
+        <clipPath id="tvyy37mw0a">
+            <path data-name="Rectangle 62069" transform="translate(-.332 -.332)" style="fill:#fff" d="M0 0h104v104H0z"/>
+        </clipPath>
+        <clipPath id="zqogzznccb">
+            <path data-name="Rectangle 62068" style="fill:#fff" d="M0 0h103.668v78.955H0z"/>
+        </clipPath>
+    </defs>
+    <g transform="translate(.332 .332)" style="clip-path:url(#tvyy37mw0a)">
+        <path data-name="Path 109943" d="m60.786 34.956-.042-8.049H35.459v-8.049h25.247l-.04-8.049L73.2 23z" transform="translate(15.48 17.16)" style="fill:#fff"/>
+        <g data-name="Group 125350">
+            <g data-name="Group 125349" style="clip-path:url(#zqogzznccb)" transform="translate(0 12.441)">
+                <path data-name="Path 109944" d="M89.2 78.955H14.463A14.48 14.48 0 0 1 0 64.491V14.463A14.48 14.48 0 0 1 14.463 0H89.2a14.481 14.481 0 0 1 14.465 14.463v50.028A14.481 14.481 0 0 1 89.2 78.955M14.463 9.04a5.428 5.428 0 0 0-5.423 5.423v50.028a5.428 5.428 0 0 0 5.423 5.423H89.2a5.43 5.43 0 0 0 5.424-5.423V14.463A5.43 5.43 0 0 0 89.2 9.04z" style="fill:#fff"/>
+                <path data-name="Path 109945" d="M30.954 17.933H15.435c-3.261 0-5.91-2.026-5.91-4.519s2.649-4.521 5.91-4.521h15.519c3.265 0 5.914 2.023 5.914 4.521s-2.649 4.519-5.914 4.519" transform="translate(4.158 3.882)" style="fill:#fff"/>
+                <path data-name="Rectangle 62067" transform="translate(4.521 46.132)" style="fill:#fff" d="M0 0h94.627v13.838H0z"/>
+            </g>
+        </g>
+    </g>
+</svg>

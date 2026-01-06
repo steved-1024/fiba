@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+    <defs>
+        <clipPath id="uton2odqga">
+            <path data-name="Rectangle 60804" transform="translate(.041)" style="fill:#c8c8c8" d="M0 0h80v80H0z"/>
+        </clipPath>
+        <clipPath id="hvccwl4i7b">
+            <path data-name="Rectangle 60803" style="fill:#c8c8c8" d="M0 0h76.366v54.026H0z"/>
+        </clipPath>
+    </defs>
+    <g style="clip-path:url(#uton2odqga)">
+        <g data-name="Group 122108" transform="translate(1.556 12.924)" style="clip-path:url(#hvccwl4i7b)">
+            <path data-name="Path 101017" d="M18.44 8.507V4.664a4.006 4.006 0 0 0-4-4.006H4.006A4.006 4.006 0 0 0 0 4.664v3.843z" transform="translate(0 .071)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60797" transform="translate(0 13.124)" style="fill:#c8c8c8" d="M0 0h18.44v4.426H0z"/>
+            <path data-name="Path 101018" d="M0 42.148v3.329a4 4 0 0 0 4 4h10.434a4.006 4.006 0 0 0 4.006-4v-3.329z" transform="translate(0 4.544)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60798" transform="translate(0 22.098)" style="fill:#c8c8c8" d="M0 0h18.44v20.048H0z"/>
+            <path data-name="Path 101019" d="M36.908 8.507V4.664a4.006 4.006 0 0 0-4-4.006H22.474a4.006 4.006 0 0 0-4.006 4.006v3.843z" transform="translate(1.991 .071)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60799" transform="translate(20.46 13.124)" style="fill:#c8c8c8" d="M0 0h18.44v4.426H0z"/>
+            <path data-name="Path 101020" d="M18.469 42.148v3.329a4 4 0 0 0 4 4H32.9a4.006 4.006 0 0 0 4.006-4v-3.329z" transform="translate(1.991 4.544)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60800" transform="translate(20.459 22.098)" style="fill:#c8c8c8" d="M0 0h18.44v20.048H0z"/>
+            <path data-name="Path 101021" d="m55.852 5.979-1.5-3.537A4.007 4.007 0 0 0 49.1.32L39.5 4.4a4.008 4.008 0 0 0-2.124 5.25l1.5 3.536z" transform="translate(3.995)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60801" transform="matrix(.92 -.391 .391 .92 44.653 17.373)" style="fill:#c8c8c8" d="M0 0h18.439v4.426H0z"/>
+            <path data-name="Path 101022" d="m52.15 44.272 1.3 3.064a4.006 4.006 0 0 0 5.25 2.122l9.6-4.077a4.006 4.006 0 0 0 2.121-5.252l-1.3-3.064z" transform="translate(5.622 3.996)" style="fill:#c8c8c8"/>
+            <path data-name="Rectangle 60802" transform="rotate(-23.007 87.045 -105.503)" style="fill:#c8c8c8" d="M0 0h18.439v20.048H0z"/>
+        </g>
+    </g>
+</svg>

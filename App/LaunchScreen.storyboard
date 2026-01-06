@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="UIViewController">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="launch-scene">
+            <objects>
+                <viewController id="UIViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="launch-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <imageView contentMode="scaleAspectFill" image="launch.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="splash-icon">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.54792845249176025" green="0.11328396201133728" blue="0.13385666906833649" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="splash-icon" secondAttribute="trailing" id="LZv-yZ-gaq"/>
+                            <constraint firstAttribute="bottom" secondItem="splash-icon" secondAttribute="bottom" id="jfv-NA-8BM"/>
+                            <constraint firstItem="splash-icon" firstAttribute="top" secondItem="launch-view" secondAttribute="top" id="qO6-34-hF0"/>
+                            <constraint firstItem="splash-icon" firstAttribute="leading" secondItem="launch-view" secondAttribute="leading" id="vTf-bN-ukJ"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="firstResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="56" y="-34"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="launch.jpg" width="1242" height="2346"/>
+    </resources>
+</document>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+    <defs>
+        <clipPath id="nomnmgghxa">
+            <path data-name="Rectangle 60794" style="fill:#c8c8c8" d="M0 0h80v80H0z"/>
+        </clipPath>
+        <clipPath id="74d47bivtb">
+            <path data-name="Rectangle 60793" style="fill:#c8c8c8" d="M0 0h63.739v80.291H0z"/>
+        </clipPath>
+    </defs>
+    <g style="clip-path:url(#nomnmgghxa)">
+        <g data-name="Group 122106" transform="translate(8.029 -.291)" style="clip-path:url(#74d47bivtb)">
+            <path data-name="Path 101012" d="M54.1 10.62H43.48v.618a10.015 10.015 0 0 1-10.005 10.005h-3.211a10.016 10.016 0 0 1-10.006-10.005v-.618H9.635A9.636 9.636 0 0 0 0 20.255v48.916a9.635 9.635 0 0 0 9.635 9.635H54.1a9.636 9.636 0 0 0 9.636-9.635V20.255A9.637 9.637 0 0 0 54.1 10.62m-.741 48.917a9.635 9.635 0 0 1-9.634 9.635H20.011a9.635 9.635 0 0 1-9.635-9.635V35.819a9.634 9.634 0 0 1 9.635-9.635h23.718a9.634 9.634 0 0 1 9.634 9.635z" transform="translate(0 1.485)" style="fill:#c8c8c8"/>
+            <path data-name="Path 101013" d="M30.626 0h-3.21a7.04 7.04 0 0 0-7.042 7.042v5.681a7.041 7.041 0 0 0 7.042 7.042h3.21a7.042 7.042 0 0 0 7.043-7.042V7.042A7.041 7.041 0 0 0 30.626 0m-1.6 12.291a4.261 4.261 0 1 1 4.257-4.261 4.262 4.262 0 0 1-4.262 4.261" transform="translate(2.849)" style="fill:#c8c8c8"/>
+            <path data-name="Path 101014" d="M43.142 51.691c-2.718-1.932-6.887-.906-9.485-4.348 0 0-.968-1.089 1.207-3.747s2.356-6.886 1.812-10.148a7 7 0 0 0-13.651 0c-.544 3.262-.364 7.49 1.811 10.148s1.208 3.747 1.208 3.747c-2.6 3.442-6.767 2.416-9.485 4.348s-2.053 6.344-2.053 6.344h30.688s.665-4.412-2.053-6.344" transform="translate(2.019 3.916)" style="fill-rule:evenodd;fill:#c8c8c8"/>
+        </g>
+    </g>
+</svg>
