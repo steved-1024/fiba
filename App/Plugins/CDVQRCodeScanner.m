@@ -19,6 +19,7 @@
 
 #import "CDVQRCodeScanner.h"
 #import <Cordova/CDVPluginResult.h>
+#import <Photos/Photos.h>
 
 @implementation CDVQRCodeScanner
 
@@ -96,13 +97,17 @@
         self.scannerView.backgroundColor = [UIColor blackColor];
         
         self.previewLayer.frame = self.scannerView.bounds;
+        self.previewLayer.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.2].CGColor;
         [self.scannerView.layer addSublayer:self.previewLayer];
+        
+        // 添加Logo
+        [self addLogoView];
         
         // 添加扫描框
         [self addScanFrame];
         
-        // 添加取消按钮
-        [self addCancelButton];
+        // 添加底部按钮
+        [self addBottomButtons];
         
         // 添加到主视图
         [rootViewController.view addSubview:self.scannerView];
@@ -110,6 +115,18 @@
         // 开始扫描
         [self.captureSession startRunning];
     });
+}
+
+- (void)addLogoView {
+    CGFloat screenWidth = self.scannerView.bounds.size.width;
+    CGFloat logoSize = 150.0;
+    CGFloat topMargin = 100.0;
+    
+    // 添加Logo图片
+    UIImageView *logoImageView = [[UIImageView alloc] initWithFrame:CGRectMake((screenWidth - logoSize) / 2, topMargin, logoSize, logoSize)];
+    logoImageView.contentMode = UIViewContentModeScaleAspectFit;
+    logoImageView.image = [UIImage imageNamed:@"SplashIcon"];
+    [self.scannerView addSubview:logoImageView];
 }
 
 - (void)addScanFrame {
@@ -165,32 +182,72 @@
     bottomRightV.backgroundColor = [UIColor greenColor];
     [self.scannerView addSubview:bottomRightV];
     
-    // 添加提示文字
-    UILabel *tipLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, y + scanSize + 20, screenWidth, 40)];
-    tipLabel.text = @"请将二维码放入框内扫描";
-    tipLabel.textColor = [UIColor whiteColor];
-    tipLabel.textAlignment = NSTextAlignmentCenter;
-    tipLabel.font = [UIFont systemFontOfSize:14];
-    [self.scannerView addSubview:tipLabel];
+    // 添加第一行提示文字：扫一扫
+    UILabel *tipLabel1 = [[UILabel alloc] initWithFrame:CGRectMake(0, y + scanSize + 30, screenWidth, 30)];
+    tipLabel1.text = @"扫一扫";
+    tipLabel1.textColor = [UIColor whiteColor];
+    tipLabel1.textAlignment = NSTextAlignmentCenter;
+    tipLabel1.font = [UIFont boldSystemFontOfSize:20];
+    [self.scannerView addSubview:tipLabel1];
+    
+    // 添加第二行提示文字：将注册二维码放入框内即可
+    CGFloat label2Y = y + scanSize + 65;
+    NSMutableAttributedString *attributedString = [[NSMutableAttributedString alloc] initWithString:@"将注册二维码放入框内即可"];
+    
+    // 设置整体为白色
+    [attributedString addAttribute:NSForegroundColorAttributeName
+                             value:[UIColor whiteColor]
+                             range:NSMakeRange(0, attributedString.length)];
+    
+    // 设置"注册二维码"为红色
+    NSRange redRange = [attributedString.string rangeOfString:@"注册二维码"];
+    if (redRange.location != NSNotFound) {
+        [attributedString addAttribute:NSForegroundColorAttributeName
+                                 value:[UIColor redColor]
+                                 range:redRange];
+    }
+    
+    UILabel *tipLabel2 = [[UILabel alloc] initWithFrame:CGRectMake(0, label2Y, screenWidth, 25)];
+    tipLabel2.attributedText = attributedString;
+    tipLabel2.textAlignment = NSTextAlignmentCenter;
+    tipLabel2.font = [UIFont systemFontOfSize:15];
+    [self.scannerView addSubview:tipLabel2];
 }
 
-- (void)addCancelButton {
-    CGFloat buttonWidth = 80;
+- (void)addBottomButtons {
+    CGFloat buttonWidth = 120;
     CGFloat buttonHeight = 44;
     CGFloat screenWidth = self.scannerView.bounds.size.width;
+    CGFloat buttonSpacing = 30;
+    CGFloat totalWidth = buttonWidth * 2 + buttonSpacing;
+    CGFloat startX = (screenWidth - totalWidth) / 2;
+    CGFloat buttonY = self.scannerView.bounds.size.height - 100;
     
-    UIButton *cancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    cancelButton.frame = CGRectMake((screenWidth - buttonWidth) / 2, 
-                                   self.scannerView.bounds.size.height - 100, 
-                                   buttonWidth, 
-                                   buttonHeight);
-    [cancelButton setTitle:@"取消" forState:UIControlStateNormal];
-    [cancelButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    cancelButton.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.3];
-    cancelButton.layer.cornerRadius = 5;
-    [cancelButton addTarget:self action:@selector(cancelScanning) forControlEvents:UIControlEventTouchUpInside];
+    // 返回按钮
+    UIButton *backButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    backButton.frame = CGRectMake(startX, buttonY, buttonWidth, buttonHeight);
+    [backButton setTitle:@"返回" forState:UIControlStateNormal];
+    [backButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    backButton.titleLabel.font = [UIFont systemFontOfSize:16];
+    backButton.backgroundColor = [UIColor clearColor];
+    backButton.layer.cornerRadius = 22;
+    backButton.layer.borderWidth = 1.5;
+    backButton.layer.borderColor = [UIColor whiteColor].CGColor;
+    [backButton addTarget:self action:@selector(cancelScanning) forControlEvents:UIControlEventTouchUpInside];
+    [self.scannerView addSubview:backButton];
     
-    [self.scannerView addSubview:cancelButton];
+    // 相册按钮
+    UIButton *albumButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    albumButton.frame = CGRectMake(startX + buttonWidth + buttonSpacing, buttonY, buttonWidth, buttonHeight);
+    [albumButton setTitle:@"相册" forState:UIControlStateNormal];
+    [albumButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    albumButton.titleLabel.font = [UIFont systemFontOfSize:16];
+    albumButton.backgroundColor = [UIColor clearColor];
+    albumButton.layer.cornerRadius = 22;
+    albumButton.layer.borderWidth = 1.5;
+    albumButton.layer.borderColor = [UIColor whiteColor].CGColor;
+    [albumButton addTarget:self action:@selector(openPhotoAlbum) forControlEvents:UIControlEventTouchUpInside];
+    [self.scannerView addSubview:albumButton];
 }
 
 - (void)cancelScanning {
@@ -216,8 +273,8 @@
 
 #pragma mark - AVCaptureMetadataOutputObjectsDelegate
 
-- (void)captureOutput:(AVCaptureOutput *)output 
-didOutputMetadataObjects:(NSArray<__kindof AVMetadataObject *> *)metadataObjects 
+- (void)captureOutput:(AVCaptureOutput *)output
+didOutputMetadataObjects:(NSArray<__kindof AVMetadataObject *> *)metadataObjects
        fromConnection:(AVCaptureConnection *)connection {
     
     if (metadataObjects.count > 0) {
@@ -239,7 +296,7 @@ didOutputMetadataObjects:(NSArray<__kindof AVMetadataObject *> *)metadataObjects
 
 - (void)sendSuccess:(NSString *)qrCode {
     if (self.callbackId) {
-        CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK 
+        CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
                                                           messageAsString:qrCode];
         [self.commandDelegate sendPluginResult:pluginResult callbackId:self.callbackId];
         self.callbackId = nil;
@@ -248,10 +305,110 @@ didOutputMetadataObjects:(NSArray<__kindof AVMetadataObject *> *)metadataObjects
 
 - (void)sendError:(NSString *)errorMessage {
     if (self.callbackId) {
-        CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR 
+        CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR
                                                           messageAsString:errorMessage];
         [self.commandDelegate sendPluginResult:pluginResult callbackId:self.callbackId];
         self.callbackId = nil;
+    }
+}
+
+#pragma mark - Photo Album Methods
+
+- (void)openPhotoAlbum {
+    // 检查相册权限
+    PHAuthorizationStatus status = [PHPhotoLibrary authorizationStatus];
+    
+    if (status == PHAuthorizationStatusAuthorized || status == PHAuthorizationStatusLimited) {
+        [self showImagePicker];
+    } else if (status == PHAuthorizationStatusNotDetermined) {
+        [PHPhotoLibrary requestAuthorization:^(PHAuthorizationStatus newStatus) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (newStatus == PHAuthorizationStatusAuthorized || newStatus == PHAuthorizationStatusLimited) {
+                    [self showImagePicker];
+                } else {
+                    [self showPermissionAlert];
+                }
+            });
+        }];
+    } else {
+        [self showPermissionAlert];
+    }
+}
+
+- (void)showImagePicker {
+    UIImagePickerController *picker = [[UIImagePickerController alloc] init];
+    picker.delegate = self;
+    picker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
+    
+    UIViewController *rootViewController = [UIApplication sharedApplication].keyWindow.rootViewController;
+    [rootViewController presentViewController:picker animated:YES completion:nil];
+}
+
+- (void)showPermissionAlert {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"需要相册权限"
+                                                                   message:@"请在设置中允许访问相册"
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消"
+                                             style:UIAlertActionStyleCancel
+                                           handler:nil]];
+    
+    [alert addAction:[UIAlertAction actionWithTitle:@"去设置"
+                                             style:UIAlertActionStyleDefault
+                                           handler:^(UIAlertAction * _Nonnull action) {
+        NSURL *settingsURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];
+        if ([[UIApplication sharedApplication] canOpenURL:settingsURL]) {
+            [[UIApplication sharedApplication] openURL:settingsURL options:@{} completionHandler:nil];
+        }
+    }]];
+    
+    UIViewController *rootViewController = [UIApplication sharedApplication].keyWindow.rootViewController;
+    [rootViewController presentViewController:alert animated:YES completion:nil];
+}
+
+#pragma mark - UIImagePickerControllerDelegate
+
+- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary<UIImagePickerControllerInfoKey,id> *)info {
+    [picker dismissViewControllerAnimated:YES completion:nil];
+    
+    UIImage *image = info[UIImagePickerControllerOriginalImage];
+    if (image) {
+        [self detectQRCodeInImage:image];
+    }
+}
+
+- (void)imagePickerControllerDidCancel:(UIImagePickerController *)picker {
+    [picker dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void)detectQRCodeInImage:(UIImage *)image {
+    CIContext *context = [CIContext context];
+    CIDetector *detector = [CIDetector detectorOfType:CIDetectorTypeQRCode
+                                              context:context
+                                              options:@{CIDetectorAccuracy: CIDetectorAccuracyHigh}];
+    
+    CIImage *ciImage = [CIImage imageWithCGImage:image.CGImage];
+    NSArray *features = [detector featuresInImage:ciImage];
+    
+    if (features.count > 0) {
+        CIQRCodeFeature *feature = features.firstObject;
+        NSString *qrCode = feature.messageString;
+        
+        // 停止扫描
+        [self stopScanning];
+        
+        // 返回结果
+        [self sendSuccess:qrCode];
+    } else {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"识别失败"
+                                                                       message:@"未在图片中识别到二维码"
+                                                                preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"确定"
+                                                 style:UIAlertActionStyleDefault
+                                               handler:nil]];
+        
+        UIViewController *rootViewController = [UIApplication sharedApplication].keyWindow.rootViewController;
+        [rootViewController presentViewController:alert animated:YES completion:nil];
     }
 }
 
